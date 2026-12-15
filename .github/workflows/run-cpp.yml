@@ -1,0 +1,32 @@
+name: Run C++ Engineering Simulation
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "main.cpp"
+      - ".github/workflows/run-cpp.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  simulation:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download source code
+        uses: actions/checkout@v6
+
+      - name: Compile C++ program
+        run: g++ -std=c++17 main.cpp -o simulation
+
+      - name: Run simulation
+        run: ./simulation
+
+      - name: Save simulation results
+        uses: actions/upload-artifact@v4
+        with:
+          name: engineering-results
+          path: waveform.csv
+          if-no-files-found: error
