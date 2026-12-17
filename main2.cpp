@@ -51,7 +51,7 @@ int main() {
     file.close();
 
     std::cout << "Simulation completed.\n";
-    std::cout << "Results saved to waveform.csv\n";
+    std::cout << "Results saved to waveforma.csv\n";
 
     return 0;
 }
